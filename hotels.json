@@ -1,0 +1,12 @@
+[
+  { "name": "Lumina Grand Mumbai", "city": "Mumbai", "contact": "+91 22 4567 8901" },
+  { "name": "The Celestial Mumbai", "city": "Mumbai", "contact": "+91 22 9876 5432" },
+  { "name": "Delhi Orbital Heights", "city": "Delhi", "contact": "+91 11 2345 6789" },
+  { "name": "Regency Nexus Delhi", "city": "Delhi", "contact": "+91 11 8765 4321" },
+  { "name": "Bangalore Silicon Suites", "city": "Bangalore", "contact": "+91 80 1234 5678" },
+  { "name": "Calicut Malabar Plaza", "city": "Calicut", "contact": "+91 495 234 5678" },
+  { "name": "Kozhikode Royal Stay", "city": "Calicut", "contact": "+91 495 876 5432" },
+  { "name": "Hyderabad Nizami Galaxy", "city": "Hyderabad", "contact": "+91 40 3456 7890" },
+  { "name": "Chennai Marina View", "city": "Chennai", "contact": "+91 44 5678 9012" },
+  { "name": "Kolkata Victoria Palace", "city": "Kolkata", "contact": "+91 33 6789 0123" }
+]

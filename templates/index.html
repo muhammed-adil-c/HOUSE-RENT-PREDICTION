@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Rent Predictor | Advanced AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="nav-node">
+        <a href="#predict" class="nav-link active" id="nav-predict">Predict</a>
+        <a href="#about" class="nav-link" id="nav-about">About the AI</a>
+        <a href="#contact" class="nav-link" id="nav-contact">Contact Agents</a>
+        <a href="#login-portal" class="nav-link" id="nav-auth">Login</a>
+    </nav>
+
+    <div class="holographic-overlay"></div>
+    <div class="nebula-layer nebula-1"></div>
+    <div class="nebula-layer nebula-2"></div>
+    <canvas id="starfield"></canvas>
+    
+    <div class="holographic-widget top-right">
+        <div class="widget-label">SYSTEM STATUS</div>
+        <div class="widget-value">OPTIMAL</div>
+        <div class="widget-bar"></div>
+    </div>
+    <div class="holographic-widget bottom-left">
+        <div class="widget-label">ORBITAL DATA</div>
+        <div class="widget-value">SYNCED</div>
+        <div class="widget-bar"></div>
+    </div>
+    
+    <div class="container active-section" id="predict-section">
+        <div class="glass-card">
+            <h1>Rent Predictor AI</h1>
+            <p class="subtitle">Calculate the orbital rent of your next home in zero gravity.</p>
+            
+            <form id="prediction-form">
+                <div class="form-grid">
+                    <!-- Numeric Inputs -->
+                    <div class="input-group">
+                        <label for="bhk">Total BHK</label>
+                        <input type="number" id="bhk" name="bhk" placeholder="e.g. 2" required min="1" max="10">
+                        <div class="scanner-line"></div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="size">Size (Sq. Ft.)</label>
+                        <input type="number" id="size" name="size" placeholder="e.g. 1200" required min="100">
+                        <div class="scanner-line"></div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="bathroom">Bathrooms</label>
+                        <input type="number" id="bathroom" name="bathroom" placeholder="e.g. 2" required min="1" max="5">
+                        <div class="scanner-line"></div>
+                    </div>
+                    
+                    <!-- Categorical Inputs -->
+                    <div class="input-group">
+                        <label for="city">City</label>
+                        <select id="city" name="city" required>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Bangalore">Bangalore</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Kolkata">Kolkata</option>
+                            <option value="Calicut">Calicut</option>
+                        </select>
+                        <div class="scanner-line"></div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="area_type">Area Type</label>
+                        <select id="area_type" name="area_type" required>
+                            <option value="Super Area">Super Area</option>
+                            <option value="Carpet Area">Carpet Area</option>
+                            <option value="Built Area">Built Area</option>
+                        </select>
+                        <div class="scanner-line"></div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="furnishing_status">Furnishing Status</label>
+                        <select id="furnishing_status" name="furnishing_status" required>
+                            <option value="Semi-Furnished">Semi-Furnished</option>
+                            <option value="Unfurnished">Unfurnished</option>
+                            <option value="Furnished">Furnished</option>
+                        </select>
+                        <div class="scanner-line"></div>
+                    </div>
+                    
+                    <div class="input-group full-width">
+                        <label for="tenant_preferred">Tenant Preferred</label>
+                        <select id="tenant_preferred" name="tenant_preferred" required>
+                            <option value="Bachelors/Family">Bachelors/Family</option>
+                            <option value="Bachelors">Bachelors</option>
+                            <option value="Family">Family</option>
+                        </select>
+                        <div class="scanner-line"></div>
+                    </div>
+                </div>
+                
+                <button type="submit" id="submit-btn">Launch Prediction 🚀</button>
+            </form>
+            
+            <div id="result">
+                <div class="prediction-box">
+                    <p class="subtitle" style="margin-bottom: 0.5rem;">Estimated Monthly Rent</p>
+                    <div id="predicted-value" class="prediction-value">₹ 0</div>
+                    <p class="subtitle" style="margin-bottom: 0;">Predicted with 77% accuracy</p>
+                </div>
+                
+                <div id="hotel-results" style="display: none; margin-top: 2rem;">
+                    <div class="divider"></div>
+                    <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--accent-light);">Nearby Establishments</h2>
+                    <div id="hotel-list" class="hotel-grid">
+                        <!-- Hotels will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="about-section">
+        <div class="glass-card">
+            <h1>The Prophetic AI</h1>
+            <p class="subtitle">Deep learning meets zero-gravity real estate analytics.</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Random Forest Engine</h3>
+                    <p>Powered by a high-performance regressor ensemble for robust, non-linear predictive modeling.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>77% Accuracy</h3>
+                    <p>Trained on thousands of orbital listings with meticulous outlier removal and feature engineering.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Multi-City Matrix</h3>
+                    <p>Real-time analytics across Mumbai, Delhi, Bangalore, Hyderabad, Chennai, and Kolkata.</p>
+                </div>
+            </div>
+            <button class="nav-btn" onclick="showSection('predict')">Launch Predictor</button>
+        </div>
+    </div>
+
+    <div class="container" id="contact-section">
+        <div class="glass-card">
+            <h1>Connect to the Nexus</h1>
+            <p class="subtitle">Interlink with our orbital property agents across the system.</p>
+            <form id="contact-form">
+                <div class="input-group full-width" style="margin-bottom: 1rem;">
+                    <label for="c-name">Identification</label>
+                    <input type="text" id="c-name" placeholder="Name" required>
+                </div>
+                <div class="input-group full-width" style="margin-bottom: 1rem;">
+                    <label for="c-email">Etheric Address</label>
+                    <input type="email" id="c-email" placeholder="Email" required>
+                </div>
+                <div class="input-group full-width" style="margin-bottom: 1rem;">
+                    <label for="c-message">The Message</label>
+                    <textarea id="c-message" placeholder="Transmission content..." style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--glass-border); border-radius: 16px; padding: 1rem; color: #fff; height: 120px; outline: none; transition: all 0.4s;"></textarea>
+                </div>
+                <button type="submit">Establish Uplink</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="container" id="login-portal-section">
+        <div class="glass-card login-card" id="auth-card">
+            <div id="login-view">
+                <h1>Security Portal</h1>
+                <p class="subtitle">Decrypt your identity to access orbital analytics.</p>
+                <form id="login-form">
+                    <div class="input-group full-width" style="margin-bottom: 1.5rem;">
+                        <label for="username">Commander Identity</label>
+                        <input type="text" id="username" name="username" placeholder="Username" required>
+                        <div class="scanner-line"></div>
+                    </div>
+                    <div class="input-group full-width" style="margin-bottom: 1.5rem;">
+                        <label for="password">Encrypted Key</label>
+                        <input type="password" id="password" name="password" placeholder="Password" required>
+                        <div class="scanner-line"></div>
+                    </div>
+                    <button type="submit" id="login-btn">Initialize Decryption</button>
+                    <div id="login-error" class="error-msg" style="display: none; color: #ff4b2b; text-align: center; margin-top: 1rem; font-size: 0.85rem;"></div>
+                </form>
+                <p class="auth-toggle">New to the Nexus? <a href="javascript:void(0)" onclick="toggleAuthMode('register')">Register Identity</a></p>
+            </div>
+
+            <div id="register-view" style="display: none;">
+                <h1>Register Identity</h1>
+                <p class="subtitle">Establish a new link with the orbital network.</p>
+                <form id="register-form">
+                    <div class="input-group full-width" style="margin-bottom: 1.5rem;">
+                        <label for="reg-username">New Identity</label>
+                        <input type="text" id="reg-username" name="username" placeholder="Choose Username" required>
+                        <div class="scanner-line"></div>
+                    </div>
+                    <div class="input-group full-width" style="margin-bottom: 1.5rem;">
+                        <label for="reg-password">Security Key</label>
+                        <input type="password" id="reg-password" name="password" placeholder="Set Password" required>
+                        <div class="scanner-line"></div>
+                    </div>
+                    <button type="submit" id="register-btn" style="background: linear-gradient(135deg, var(--primary-glow), var(--accent-purple));">Secure Uplink</button>
+                    <div id="register-error" class="error-msg" style="display: none; color: #ff4b2b; text-align: center; margin-top: 1rem; font-size: 0.85rem;"></div>
+                    <div id="register-success" class="success-msg" style="display: none; color: #4ade80; text-align: center; margin-top: 1rem; font-size: 0.85rem; background: rgba(74, 222, 128, 0.1); padding: 0.75rem; border-radius: 8px; border: 1px solid rgba(74, 222, 128, 0.3);"></div>
+                </form>
+                <p class="auth-toggle">Already linked? <a href="javascript:void(0)" onclick="toggleAuthMode('login')">Return to Portal</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
